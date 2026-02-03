@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Activity Log | Inventory System</title>
+
+    <!-- Stylesheets -->
+    <link rel="stylesheet" href="main.css">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="profile.css"> <!-- Reusing some premium styles -->
+
+    <!-- Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+
+<body>
+
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar">
+        <a href="inventory.html" class="logo">Inventory Management System</a>
+        <ul class="nav-links">
+            <li><a href="profile.html"><span>👤</span> Student Profile</a></li>
+            <li><a href="inventory.html"><span>📦</span> Inventory Dashboard</a></li>
+            <li><a href="inventory.html#analysis"><span>📊</span> Analysis</a></li>
+            <li><a href="activity.html" class="active"><span>🕒</span> Activity Log</a></li>
+        </ul>
+    </aside>
+
+    <!-- Main Content Area -->
+    <main class="main-content">
+        <div class="container" style="max-width: 900px; margin: 0 auto;">
+
+            <div class="container-header" style="margin-bottom: 2rem;">
+                <div style="display: flex; flex-direction: column; gap: 5px;">
+                    <h2>Activity History</h2>
+                    <p style="color: var(--text-muted);">Track all changes made to your inventory.</p>
+                </div>
+                <!-- Logic for clearing logs will be in inventory.js -->
+                <button onclick="clearActivityLog()" class="clear-btn" style="height: fit-content;">Clear
+                    History</button>
+            </div>
+
+            <!-- Timeline Container -->
+            <div id="activityTimeline" class="activity-timeline">
+                <!-- Content injected by inventory.js -->
+                <div style="text-align: center; padding: 2rem; color: #64748b;">
+                    Loading activity...
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- Scripts -->
+    <script src="inventory.js"></script>
+    <script>
+        // Init Lucide icons
+        lucide.createIcons();
+    </script>
+</body>
+
+</html>

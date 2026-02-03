@@ -1,0 +1,328 @@
+/* --- 1. GLOBAL VARIABLES & RESET --- */
+:root {
+    /* Premium Color Palette (Slate & Indigo) */
+    --primary: #4f46e5;
+    /* Indigo 600 */
+    --primary-dark: #4338ca;
+    /* Indigo 700 */
+    --primary-light: #e0e7ff;
+    /* Indigo 100 */
+
+    --bg-body: #f8fafc;
+    /* Slate 50 */
+    --bg-card: #ffffff;
+
+    --text-main: #1e293b;
+    /* Slate 800 */
+    --text-muted: #64748b;
+    /* Slate 500 */
+    --text-light: #94a3b8;
+    /* Slate 400 */
+
+    --sidebar-bg: #0f172a;
+    /* Slate 900 */
+    --border-color: #e2e8f0;
+    /* Slate 200 */
+
+    --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+    --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+    --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+
+    --radius-md: 0.75rem;
+    /* 12px */
+    --radius-sm: 0.5rem;
+    /* 8px */
+    --radius-full: 9999px;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+}
+
+body {
+    background-color: var(--bg-body);
+    color: var(--text-main);
+    display: flex;
+    min-height: 100vh;
+    line-height: 1.5;
+}
+
+/* --- 2. SIDEBAR STYLING --- */
+.sidebar {
+    width: 280px;
+    min-width: 280px;
+    /* Force minimum width */
+    max-width: 280px;
+    /* Force maximum width */
+    background-color: var(--sidebar-bg);
+    color: white;
+    display: flex;
+    flex-direction: column;
+    padding: 2rem 1.25rem;
+    /* Slightly reduced horizontal padding for long titles */
+    position: fixed;
+    height: 100%;
+    left: 0;
+    top: 0;
+    z-index: 50;
+    box-shadow: 4px 0 24px rgba(0, 0, 0, 0.2);
+    overflow-x: hidden;
+    /* Prevent text overflow jitter */
+}
+
+.sidebar .logo {
+    font-size: 1.2rem;
+    /* Balanced size for "Inventory Management System" */
+    line-height: 1.3;
+    font-weight: 700;
+    color: white;
+    text-decoration: none;
+    margin-bottom: 2.5rem;
+    display: block;
+    /* Block for reliable wrapping */
+    padding: 0 0.25rem;
+    letter-spacing: -0.01em;
+}
+
+.nav-links {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: var(--text-light);
+    font-size: 0.95rem;
+    font-weight: 500;
+    padding: 12px 16px;
+    border-radius: var(--radius-sm);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    position: relative;
+    overflow: hidden;
+}
+
+.nav-links a:hover {
+    background-color: rgba(255, 255, 255, 0.08);
+    color: white;
+    transform: translateX(6px);
+}
+
+.nav-links a.active {
+    background-color: var(--primary);
+    color: white;
+    font-weight: 600;
+    box-shadow: 0 4px 15px rgba(79, 70, 229, 0.4);
+    transform: translateX(4px);
+}
+
+/* Active Indicator */
+.nav-links a.active::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 20%;
+    height: 60%;
+    width: 4px;
+    background-color: white;
+    border-radius: 0 4px 4px 0;
+}
+
+/* --- 3. MAIN CONTENT LAYOUT --- */
+.main-content {
+    margin-left: 300px;
+    flex: 1;
+    padding: 3rem 4rem;
+    max-width: 1400px;
+}
+
+/* --- 4. PROFILE PAGE STYLING --- */
+.profile-layout {
+    display: flex;
+    gap: 2rem;
+    align-items: start;
+}
+
+/* Sidebar Card */
+.profile-sidebar {
+    flex: 0 0 320px;
+    background: var(--bg-card);
+    padding: 2.5rem 2rem;
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-lg);
+    /* Premium shadow instead of border */
+    text-align: center;
+    border: 1px solid var(--border-color);
+    position: relative;
+    overflow: hidden;
+    border: 1px solid var(--primary-dark);
+
+}
+
+/* Optional top accent gradient */
+.profile-sidebar::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 6px;
+}
+
+.profile-avatar {
+    width: 140px;
+    height: 140px;
+    border-radius: 50%;
+    object-fit: cover;
+    margin-bottom: 1.5rem;
+    border: 4px solid white;
+    box-shadow: var(--shadow-md);
+    transition: transform 0.3s ease;
+}
+
+.profile-avatar:hover {
+    transform: scale(1.05) rotate(2deg);
+}
+
+.profile-sidebar h2 {
+    font-size: 1.5rem;
+    color: var(--text-main);
+    margin-bottom: 0.25rem;
+    letter-spacing: -0.025em;
+    text-align: center;
+}
+
+
+.reg-no {
+    display: inline-block;
+    font-size: 0.8rem;
+    font-weight: 600;
+    padding: 4px 12px;
+    background-color: var(--primary-light);
+    color: var(--primary-dark);
+    border-radius: var(--radius-full);
+    margin-top: 0.5rem;
+    letter-spacing: 0.025em;
+    text-transform: uppercase;
+}
+
+.social-links {
+    margin-top: 2rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+/* Details Section */
+.profile-details {
+    flex: 1;
+    background: var(--bg-card);
+    padding: 3rem;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--primary-dark);
+    box-shadow: var(--shadow-md);
+}
+
+.detail-group {
+    margin-bottom: 2.5rem;
+}
+
+.detail-group:last-child {
+    margin-bottom: 0;
+}
+
+.detail-group h3 {
+    font-size: 1.1rem;
+    color: var(--text-main);
+    margin-bottom: 1.5rem;
+    padding-bottom: 0.75rem;
+    border-bottom: 1px solid var(--border-color);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    opacity: 0.9;
+}
+
+.detail-item {
+    display: flex;
+    margin-bottom: 1rem;
+    font-size: 1rem;
+    align-items: center;
+}
+
+.detail-label {
+    width: 160px;
+    color: var(--text-muted);
+    font-weight: 500;
+}
+
+.detail-value {
+    color: var(--text-main);
+    font-weight: 600;
+}
+
+/* Tags (Skills etc) */
+.tags {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.tag {
+    background: var(--bg-body);
+    padding: 6px 14px;
+    border-radius: var(--radius-sm);
+    font-size: 0.9rem;
+    color: var(--text-main);
+    border: 1px solid var(--border-color);
+    font-weight: 500;
+    transition: all 0.2s;
+}
+
+.tag:hover {
+    background: var(--primary-light);
+    color: var(--primary-dark);
+    border-color: transparent;
+    transform: translateY(-1px);
+}
+
+
+.social-btn {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    padding: 12px;
+    border-radius: var(--radius-sm);
+    text-decoration: none;
+    color: white;
+    font-weight: 600;
+    font-size: 0.95rem;
+    transition: all 0.2s ease;
+    box-shadow: var(--shadow-sm);
+}
+
+.social-btn:hover {
+    filter: brightness(110%);
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-md);
+}
+
+.social-btn.email {
+    background: linear-gradient(135deg, #ef4444, #dc2626);
+}
+
+.social-btn.linkedin {
+    background: linear-gradient(135deg, #0ea5e9, #0284c7);
+}
+
+.social-btn.github {
+    background: linear-gradient(135deg, #334155, #1e293b);
+}
